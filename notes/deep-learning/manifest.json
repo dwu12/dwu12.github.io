@@ -2,6 +2,11 @@
   "topic": "Deep Learning",
   "items": [
     {
+      "name": "Deep Learning Overview",
+      "folder": "overview",
+      "children": []
+    },
+    {
       "name": "General DL",
       "folder": "general-dl",
       "children": []
@@ -15,8 +20,13 @@
           "folder": "general-computer-vision",
           "children": [
             {
-              "name": "AlexNet",
+              "name": "AlexNet (2012)",
               "folder": "alexnet",
+              "children": []
+            },
+            {
+              "name": "NiN (2014)",
+              "folder": "architectures",
               "children": []
             }
           ]
@@ -26,17 +36,62 @@
           "folder": "object-detection",
           "children": [
             {
-              "name": "R-CNN",
+              "name": "R-CNN (2014)",
               "folder": "r-cnn",
               "children": []
             }
           ]
+        },
+        {
+          "name": "Semantic Segmentation",
+          "folder": "semantic-segmentation",
+          "children": []
+        },
+        {
+          "name": "Video Understanding",
+          "folder": "video-understanding",
+          "children": []
+        },
+        {
+          "name": "Contrastive Learning",
+          "folder": "contrastive-learning",
+          "children": []
+        },
+        {
+          "name": "Transformer",
+          "folder": "transformer",
+          "children": []
         }
       ]
     },
     {
       "name": "NLP",
       "folder": "nlp",
+      "children": []
+    },
+    {
+      "name": "Multi-Modality",
+      "folder": "multi-modality",
+      "children": []
+    },
+    {
+      "name": "Graph-Neural Network",
+      "folder": "graph-neural-network",
+      "children": []
+    },
+    {
+      "name": "Generative Model",
+      "folder": "generative-model",
+      "children": []
+    },
+    {
+      "name": "SSM",
+      "folder": "ssm",
+      "children": []
+    },
+    {
+      "name": "Questions",
+      "folder": "questions",
       "children": []
     }
   ]

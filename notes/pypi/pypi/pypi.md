@@ -1,27 +1,21 @@
-# PyPi Publishing Guide
-
-Learn how to publish your Python package to PyPI so anyone can install it with `pip`.
-
-## Package Structure
-
-```
-package_name/
-├── your_package/
+<section class="study-note">
+<h1>PyPi</h1>
+<p>It is always a good idea to know how to put your code to PyPi so that people can download it from pip. Here is the step-by-step guide to the process:</p>
+<h2>Step-by-Step</h2>
+<p>Structure: Ensure your package has a proper structure. A basic structure might look like this:</p>
+<ol class="step-list"><li>
+<strong>Structure</strong>
+<pre><code class="language-plaintext">Package name/
+├── Your package/
 │   ├── __init__.py
 │   └── module.py
 ├── setup.py
 ├── README.md
 ├── LICENSE
-└── MANIFEST.in
-```
-
-## Setup Configuration
-
-```python
-
-# content in setup.py
-
-from setuptools import setup, find_packages
+└── MANIFEST.in</code></pre>
+</li><li>
+<strong><code>setup.py</code></strong>
+<pre><code class="language-python">from setuptools import setup, find_packages
 
 setup(
     name='your_package_name',
@@ -36,64 +30,28 @@ setup(
     install_requires=[
         # List your package dependencies here
     ],
-)
-```
-
-## Publishing Steps
-
-### 1. Create Accounts
-
-- [PyPI](https://pypi.org/account/register/) - Production index
-- [TestPyPI](https://test.pypi.org/account/register/) - For testing
-
-### 2. Build the Package
-
-```bash
-# Install build tools
-pip install setuptools wheel twine
-
-# Create distribution files
-python setup.py sdist bdist_wheel
-```
-
-This generates distribution files in the `dist/` directory.
-
-### 3. Test on TestPyPI
-
-```bash
-# Upload to TestPyPI
-twine upload --repository-url https://test.pypi.org/legacy/ dist/*
-
-# Install from TestPyPI to verify
-pip install --index-url https://test.pypi.org/simple/ your-package-name
-```
-
-### 4. Upload to PyPI
-
-```bash
-# Upload to production PyPI
-twine upload dist/*
-```
-
-### 5. Install Your Package
-
-```bash
-# Install from PyPI
-pip install your-package-name
-```
-
-## Quick Reference
-
-| Command | Description |
-|---------|-------------|
-| `python setup.py sdist bdist_wheel` | Build source and wheel distributions |
-| `twine upload dist/*` | Upload to PyPI |
-| `twine upload --repository testpypi dist/*` | Upload to TestPyPI |
-
-## Tips
-
-- Use [semantic versioning](https://semver.org/) (e.g., `0.1.0`)
-- Update `version` in `setup.py` before each release
-- Write a good `README.md` - it becomes your PyPI project page
-- Add a `LICENSE` file (commonly MIT or Apache 2.0)
-- Use `MANIFEST.in` to include additional files in the package
+)</code></pre>
+</li><li>
+Create Accounts on PyPI and TestPyPI
+</li><li>
+Build your own package
+<pre><code class="language-bash">pip install setuptools wheel
+python setup.py sdist bdist_wheel</code></pre>
+<p>Generate the distribution file in the <code>dist</code> directory.</p>
+</li><li>
+Test the Package
+<pre><code class="language-bash">pip install twine
+twine upload --repository-url https://test.pypi.org/legacy dist/*
+pip install --index-url https://test.pypi.org/simple/ your-package-name</code></pre>
+<p>Upload to TestPyPI (<a href="https://test.pypi.org/legacy">https://test.pypi.org/legacy</a>), then install the package from TestPyPI to ensure it works.</p>
+</li><li>
+Upload Your package to PyPI
+<pre><code class="language-bash">twine upload dist/*</code></pre>
+</li><li>
+Install Your package
+<pre><code class="language-bash">pip install your-package-name</code></pre>
+</li></ol>
+<p>​</p>
+<p><a href="#notes/pypi/pypi/pypi-previous.md">Previous version</a></p>
+<nav class="study-links"><a href="#notes/docker-git/docker-git/docker-git.md">← Docker and Git</a></nav>
+</section>

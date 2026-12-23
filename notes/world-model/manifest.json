@@ -1,1 +1,10 @@
-{"topic": "World Model", "items": []}
+{
+  "topic": "World Model",
+  "items": [
+    {
+      "name": "World Model",
+      "folder": "world-model",
+      "children": []
+    }
+  ]
+}

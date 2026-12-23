@@ -1,65 +1,60 @@
-# XGBoost (Extreme Gradient Boosting)
-
-## Definition
-
-XGBoost stands for **Extreme Gradient Boost**, is a supervised machine learning algorithm that inherits from GDBoost (Gradient Boosting).
-
-## How it Works
-
-**Step 1:** Make an Initial Prediction and Calculate Residuals (0.5 for both classification and regression)
-
-**Step 2:** Build an XGBoost Tree by using Gain. The feature and value split is based on the **Greatest Gain**
-
-- **For Regression:**
-  - Similarity = (sum of the residual)² / (number of residual + lambda)
-
-- **For Classification:**
-  - Exact same as Regular Gradient Boost with additional lambda
-  - Similarity = (sum of residuals)² / (number of residuals + lambda)
-
-- **Gain** = Left Similarity Score + Right Similarity Score − Root Similarity Score
-- **Lambda** is a regularization term to reduce prediction sensitivity
-
-**Step 3:** Prune the tree by using Gain − gamma. If positive then keep the split, otherwise remove it.
-
-> Note: Setting gamma equal to 0 doesn't mean it will stop pruning — think about when gain is less than 0.
-
-**Step 4:** Calculate the leaf value. If a tree leaf has multiple values, then the value is:
-- For regression: `sum(all) / count(all) + lambda`
-- For classification: `sum(residuals) / (count(residuals) + lambda)`
-
-**Step 5:** The new model is: `initial prediction + learning_rate × tree`
-
-**Step 6:** Calculate Residuals and repeat until coverage conditions satisfied.
-
-## Convergence Conditions
-
-1. Reach maximum iteration
-2. Residual threshold (e.g., if residual reaches 0.1 then you consider it converged — early stopping)
-
-## Assumption
-
-1. Encoded integer value for each variable has ordinal relation
-
-## Advantages
-
-1. Can work in parallel — the nature of the process cannot be parallel, but data processing and calculating similarity score could be in parallel
-2. Can handle missing values
-3. No need for scaling or normalizing data
-4. Fast to interpret
-5. Great execution speed
-
-## Disadvantages
-
-1. Can easily overfit if parameters are not tuned properly
-2. Hard to tune
-
-## Parameters
-
-1. **Lambda** — L2 regularization term
-2. **Alpha** — L1 regularization term
-3. **Eta** — Learning Rate
-
-## Code Link
-
-[XGBoost Reference](https://xgboost.readthedocs.io/en/stable/python/python_intro.html)
+<section class="study-note">
+<h1><strong>XGBoost (SL)</strong></h1>
+<p><strong>Definition: </strong>XGBoost Stands for extreme gradient boost, is a supervised machine learning algorithm that inherited from GDBoost.</p>
+<p><strong>Assumption:</strong></p>
+<ol><li>
+Encoded integer value for each variable has ordinal relation
+</li></ol>
+<p><strong>Step 1:</strong> Make an Initial Prediction and Calculate Residuals (0.5 for both classification and regression)</p>
+<p><strong>Step 2: </strong>Build an XGBoost Tree by using Gain, the feature and value split is based on the Greatest Gain</p>
+<p>For Regression:</p>
+<p><strong>Similarity</strong> = (sum of the residual) ^ 2 / (number of residual + lambda)</p>
+<p>For Classification:</p>
+<p>Exact same as the Regular Gradient Boost with additional lambda</p>
+<p><img loading="lazy" decoding="async" class="note-figure" src="/images/learning/059.png" width="800" height="125" alt="XGBoost (SL) · Figure 59"></p>
+<p><strong>Gain</strong> = Left_Similarity Score + Right_Similarity Score - Root Similarity_Score</p>
+<p><strong>Lambda</strong> is a regularization term to reduce predictions sensitivity</p>
+<p><strong>Step 3:</strong> Pure the tree by using Gain - gamma, if positive then keep the split otherwise remove it</p>
+<p><em>Setting gamma equal to 0 doesn’t means it to stop pruning, think about when gain is less than 0 </em></p>
+<p><strong>Step 4:</strong> Calculate the leave value, if a tree leave have multiple value, then the value is</p>
+<p>For regression: calculated as sum(all) / count(all) + lambda</p>
+<p>For classification:</p>
+<p><img loading="lazy" decoding="async" class="note-figure" src="/images/learning/023.png" width="800" height="125" alt="XGBoost (SL) · Figure 23"></p>
+<p><strong>Step 5:</strong> The new model is the initial prediction + lr * the tree</p>
+<p><strong>Step 6:</strong> Calculate Residuals and repeat until Coverage conditions satisfied</p>
+<p><strong>Converge Conditions:</strong></p>
+<ol><li>
+Reach maximum iteration
+</li><li>
+Residual threshold (For example if your residual reach to 0.1 then you say this converge ,early stopping)
+</li></ol>
+<p><strong>Advantage:</strong></p>
+<ol><li>
+Can work in parallel, the nature of the process cannot be parallel but the data process and calculating similarity score could be in parallel
+</li><li>
+Can handle missing values
+</li><li>
+No need for scaling or normalizing data
+</li><li>
+Fast to interpret
+</li><li>
+Great execution speed
+</li></ol>
+<p><strong>Disadvantage:</strong></p>
+<ol><li>
+Can easily overfit if parameters are not tuned properly
+</li><li>
+Hard to tune
+</li></ol>
+<p><strong>Parameters:</strong></p>
+<ol><li>
+Lambda: L2 regularization term
+</li><li>
+Alpha: L1 regularization term
+</li><li>
+Eta: Learning Rate
+</li></ol>
+<p><strong>Code Link: </strong><a href="https://xgboost.readthedocs.io/en/stable/python/python_intro.html">XGBoost Reference</a></p>
+<p><a href="#notes/machine-learning/xgboost/xgboost-previous.md">Previous version</a></p>
+<nav class="study-links"><a href="#notes/machine-learning/gboost/gboost.md">← GBoost</a><a href="#notes/machine-learning/pca/pca.md">PCA →</a></nav>
+</section>

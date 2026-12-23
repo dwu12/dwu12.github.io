@@ -1,58 +1,33 @@
-# Regularization
-
-## Definition
-
-Regularization is a technique to prevent overfitting by adding a penalty term to the loss function that constrains/regularizes the model coefficients.
-
-## Types of Regularization
-
-### L1 Regularization (Lasso Regression)
-
-Adds sum of absolute values of coefficients as penalty:
-$$L = MSE + \lambda \sum|w_i|$$
-
-**Effect:** Can force coefficients to exactly 0, performing feature selection.
-
-### L2 Regularization (Ridge Regression)
-
-Adds sum of squared values of coefficients as penalty:
-$$L = MSE + \lambda \sum w_i^2$$
-
-**Effect:** Shrinks coefficients toward 0 but rarely exactly 0. Better when dealing with multicollinearity.
-
-### Elastic Net
-
-Combination of L1 and L2:
-$$L = MSE + \lambda_1 \sum|w_i| + \lambda_2 \sum w_i^2$$
-
-**Effect:** Combines benefits of both L1 and L2 regularization.
-
-## How it Works
-
-$\lambda$ (lambda) is a tuning parameter that controls how much we penalize the flexibility of the model:
-- Large $\lambda$ → more regularization → smaller coefficients
-- Small $\lambda$ → less regularization → coefficients approach OLS estimates
-
-## Visual Interpretation
-
-![Regularization placeholder](/notes/machine-learning/regularization/images/regularization.png)
-
-
-**What do the shapes mean?**
-- **Square (L1)**: $|\beta_1| + |\beta_2| < C$ - corners can touch contour at axes (coefficients become 0)
-- **Circle (L2)**: $\beta_1^2 + \beta_2^2 < C$ - smooth curve, rarely touches axes
-- **Contour**: Each line represents equal SSE values; center is the OLS estimate
-
-## When to Use
-
-| Type | Use Case |
-|------|----------|
-| L1 (Lasso) | Feature selection, when you suspect many irrelevant features |
-| L2 (Ridge) | When dealing with multicollinearity, all features somewhat relevant |
-| Elastic Net | When you want both feature selection and handling multicollinearity |
-
-## Key Difference Between L1 and L2
-
-1. **L1**: Can force coefficient to exactly 0 (sparse solution)
-2. **L2**: Only shrinks coefficients as small as possible (dense solution)
-3. **L1 + Elastic Net**: Combines feature selection with stability when features are correlated
+<section class="study-note">
+<h1><strong>Regularization</strong></h1>
+<ol><li>
+<strong>L1: </strong>Lasso Regression
+</li></ol>
+<p><img loading="lazy" decoding="async" class="note-figure" src="/images/learning/451.png" width="547" height="88" alt="Regularization · Figure 451"></p>
+<ol><li>
+<strong>L2</strong>: Ridge Regression
+</li></ol>
+<img loading="lazy" decoding="async" class="note-figure" src="/images/learning/533.png" width="553" height="93" alt="Regularization · Figure 533">
+<ol><li>
+<strong>Elastic Net:</strong> Combination of L1 and L2
+</li></ol>
+<img loading="lazy" decoding="async" class="note-figure" src="/images/learning/576.png" width="800" height="79" alt="Regularization · Figure 576">
+<p><a class="formula-source" title="Open formula source in CodeCogs" href="https://www.codecogs.com/eqnedit.php?latex=%5Clambda#0"><img loading="lazy" decoding="async" class="inline-figure" src="/images/learning/444.png" width="8" height="12" alt="Regularization · Figure 444"></a><strong> </strong>is a tuning<strong> </strong>parameter that decide how much we want to penalize the flexibility of the model</p>
+<p><strong>The main difference between L1 and L2 and Elastic Net:</strong></p>
+<ol><li>
+L1 can force the coefficient to be 0, which could use as a feature selection method
+</li><li>
+L2 and Elastic Net can <strong>only let coefficient as small as possible</strong>, hence better when dealing with multicollinearity
+</li></ol>
+<p><img loading="lazy" decoding="async" class="note-figure" src="/images/learning/100.png" width="800" height="388" alt="Regularization · Figure 100"></p>
+<p>What Does the Square, circle and contour means?</p>
+<ol><li>
+<strong>Square: </strong>|beta1| + |beta2| &lt; C
+</li><li>
+<strong>Circle: </strong>(beta1)^2 + (beta2)^2 &lt; C
+</li><li>
+<strong>Contour:</strong> each of the contour line is the least square coefficients of SSE, the middle is just the bias, when you add more features then the contour become bigger
+</li></ol>
+<p><a href="#notes/machine-learning/regularization/regularization-previous.md">Previous version</a></p>
+<nav class="study-links"><a href="#notes/machine-learning/linear_regression/linear_regression.md">← Linear Regression</a><a href="#notes/machine-learning/logistic_regression/logistic_regression.md">Logistic Regression →</a></nav>
+</section>

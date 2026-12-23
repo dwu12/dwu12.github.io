@@ -1,72 +1,52 @@
-# Random Forest
-
-## Definition
-
-Random Forest is a **non-parametric supervised learning algorithm**. It is a type of **bagging (Bootstrap Aggregating)** algorithm that trains N decision trees in parallel, where each tree is trained on a different subset of data.
-
-The key innovation is the introduction of **two sources of randomness**:
-1. **Bootstrap Sampling:** Each tree uses sample with replacement
-2. **Feature Randomness:** Only a subset of features is used for each tree split
-
-## How it Works
-
-1. **Bootstrap Sampling:** Create N training sets by sampling with replacement
-2. **Train N Decision Trees:** In parallel, each on its own bootstrap sample
-3. **Feature Randomness:** At each split, only randomly selected subset of features is considered
-4. **Aggregation:** For classification: majority vote; for regression: average
-
-**Why It Works:**
-Since each tree is created using different features on different datasets, each tree is different. By averaging predictions across many trees, variance is reduced while bias remains low.
-
-## Bagging (Bootstrap Aggregating)
-
-1. Train N base learners in parallel
-2. Each base learner is trained on a bootstrap sample
-3. Combine predictions (majority vote for classification, average for regression)
-
-## Assumption
-
-1. Features should be categorical or discretized (like decision trees)
-2. More trees generally improve performance (but with diminishing returns)
-3. Each tree should be as uncorrelated as possible (achieved through feature randomness)
-
-## Pros / Advantages
-
-1. **Reduces Overfitting:** Averaging across trees reduces variance without increasing bias
-2. **Handles Missing Data:** Can handle missing values by using surrogate splits
-3. **No Feature Scaling Required:** Works with raw features
-4. **Feature Importance:** Can extract feature importance from the model
-5. **Robust to Outliers:** Individual trees may be affected but ensemble is robust
-6. **Parallel Training:** Trees can be trained in parallel
-7. **Less Overfitting than Decision Trees:** More trees = more stable predictions
-
-## Cons / Disadvantages
-
-1. **Computationally Intensive:** Training many trees takes longer than single decision tree
-2. **Memory Intensive:** Need to store all trees
-3. **Less Interpretable:** Harder to explain than single decision tree
-4. **May Overfit on Certain Types of Data:** Can still overfit if random sampling isn't diverse enough
-5. **Slow for Real-Time Prediction:** Need to run all trees for each prediction
-
-## Code Link
-
-[Random Forest Notebook](https://github.com/dwu12/Machine-Learning-Project/blob/main/machine%20learning/Random%20Forest.ipynb)
-
-## Additional Notes
-
-### Difference from Decision Tree
-
-| Aspect | Decision Tree | Random Forest |
-|--------|--------------|---------------|
-| Trees | Single tree | Multiple trees |
-| Training | Whole dataset | Bootstrap samples |
-| Features | All features | Subset of features |
-| Variance | High | Reduced through averaging |
-| Overfitting | Easy to overfit | More robust |
-
-### Extra Trees (Extremely Randomized Trees)
-
-Similar to Random Forest but with even more randomization:
-- Uses entire dataset (no bootstrap)
-- Splits are chosen randomly (not based on best split)
-- Faster but may have higher variance
+<section class="study-note">
+<h1><strong>Random Forest (SL)</strong></h1>
+<p><strong>Definition: </strong>Random Forest is a nonparametric supervised learning algorithm. It is a type of bagging algorithm that trains n decision trees in parallel. The way is works is introduce <strong>two randomness</strong>:</p>
+<ol><li>
+For each decision tree models, the dataset is created by using sample with replacement
+</li><li>
+Only a subset of the features will be used (sample without replacement)
+</li></ol>
+<p>Since each tree is created by different features on different datasets, each tree would be different therefore reduce the variance.</p>
+<p>How bagging works (bootstrap aggregating)</p>
+<ol><li>
+Trains n base learner in parallel
+</li><li>
+Make decision by averaging learner’s output (regression) or majority voting (classification)
+</li><li>
+Each learner is training on data by bootstrap sampling
+<ol type="a"><li>
+Assume m training examples, then randomly sampling m examples with replacement
+</li></ol>
+</li></ol>
+<p><strong>Assumption:</strong></p>
+<ol><li>
+No missing value
+</li><li>
+Each tree should have low correlation
+</li></ol>
+<p><strong>Advantage:</strong></p>
+<ol><li>
+Low risk of overfitting
+</li><li>
+Robust to outliers
+</li><li>
+Works well for non-linear dataset
+</li><li>
+Runs efficiently on large dataset
+</li></ol>
+<p><strong>Disadvantage:</strong></p>
+<ol><li>
+Training could be slow
+</li><li>
+Bagging only reduce variance but not bias, there might be bias when dealing with categorical features
+</li></ol>
+<p><strong>Parallel Distributed Training:</strong></p>
+<ol><li>
+Model Split (since each tree is independent)
+</li><li>
+Dataset Split (partitioning with bootstrap)
+</li></ol>
+<p><strong>Code Link: </strong><a href="https://github.com/dwu12/Machine-Learning-Project/blob/main/machine%20learning/Random%20Forest.ipynb">Random Forest</a></p>
+<p><a href="#notes/machine-learning/random_forest/random_forest-previous.md">Previous version</a></p>
+<nav class="study-links"><a href="#notes/machine-learning/decision_tree/decision_tree.md">← Decision Tree</a><a href="#notes/machine-learning/adaboost/adaboost.md">AdaBoost →</a></nav>
+</section>

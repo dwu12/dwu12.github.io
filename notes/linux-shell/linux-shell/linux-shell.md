@@ -1,98 +1,62 @@
-# Linux and Shell (Bash Command Line)
-
-## File Operations
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `touch filename` | Create a new file | `touch script.sh` |
-| `cat file` | Print file content to stdout | `cat file.txt` |
-| `rm file` | Remove a file | `rm file.txt` |
-| `rm -r folder` | Remove a directory recursively | `rm -r mydir` |
-| `cp src dest` | Copy file | `cp source.txt dest.txt` |
-| `cp -r src dest` | Copy directory | `cp -r dir1 dir2` |
-| `mv src dest` | Move/rename file | `mv old.txt new.txt` |
-| `ln -s src link` | Create symbolic link | `ln -s /path/to/file link_name` |
-
-## Directory Operations
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `ls` | List files in current directory | `ls` |
-| `ls -la` | List with details (hidden files) | `ls -la` |
-| `mkdir dir` | Create directory | `mkdir mydir` |
-| `mkdir -p dir1/dir2/dir3` | Create nested directories | `mkdir -p a/b/c` |
-| `cd path` | Change directory | `cd /home/user` |
-| `cd ..` | Go to parent directory | `cd ..` |
-| `cd ~` or `cd` | Go to home directory | `cd ~` |
-| `pwd` | Print working directory | `pwd` |
-
-## System Info
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `uname -a` | Show system information | `uname -a` |
-| `cal` | Display calendar | `cal` |
-| `date` | Show current date and time | `date` |
-| `df -h` | Disk usage (human readable) | `df -h` |
-| `du -sh path` | Show file/folder size | `du -sh /path` |
-| `top` | Task manager (CPU/memory) | `top` |
-| `htop` | Enhanced task manager | `htop` |
-
-## Text Processing
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `wc -l file` | Count lines in file | `wc -l file.txt` |
-| `head -n file` | Show first n lines | `head -20 file.txt` |
-| `tail -n file` | Show last n lines | `tail -20 file.txt` |
-| `grep pattern file` | Search for pattern | `grep "error" log.txt` |
-| `sort file` | Sort lines | `sort file.txt` |
-| `uniq file` | Remove duplicate lines | `uniq file.txt` |
-
-## Permissions
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `chmod +x file` | Make file executable | `chmod +x script.sh` |
-| `chmod 755 file` | Set permission (rwxr-xr-x) | `chmod 755 script.sh` |
-| `chown user:group file` | Change ownership | `chown user:group file.txt` |
-
-## Environment & Variables
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `export VAR=value` | Set environment variable | `export PATH=/usr/bin` |
-| `echo $VAR` | Print variable value | `echo $HOME` |
-| `env` | Show all environment variables | `env` |
-| `source file` | Execute commands from file | `source ~/.bashrc` |
-
-## Help & Documentation
-
-| Command | Description | Example |
-|---------|-------------|---------|
-| `man command` | Show command manual | `man ls` |
-| `command --help` | Show help for command | `ls --help` |
-| `which command` | Find command location | `which python` |
-| `type command` | Show command type | `type ls` |
-
-## Creating Bash Scripts
-
-```bash
-#!/bin/bash
-# Create with: vim script.sh
-
-# Enter insert mode with 'i'
-# Save and quit: ESC then :wq
-
-# Make executable: chmod +x script.sh
-# Run script: ./script.sh
-```
-
-## Useful Tips
-
-- `clear` - Empty terminal screen (Ctrl+L)
-- `history` - Show command history
-- `Ctrl+C` - Cancel current command
-- `Ctrl+Z` - Suspend current command
-- `Tab` - Auto-complete filenames/commands
-- `↑ / ↓` - Navigate command history
+<section class="study-note">
+<h1>Linux and Shell (Bash command line)</h1>
+<ol><li>
+<strong>vim file_name.sh:</strong> Create a bash file
+<ol type="a"><li>
+i: insert
+</li><li>
+escape:
+<ol type="i"><li>
+:wq -&gt; write and quit
+</li></ol>
+</li></ol>
+</li><li>
+<strong>chmod +x file_name.sh:</strong> make the file executable, same as right click the script and then chose Properties -&gt; Permissions -&gt; Allow executing file as program
+</li><li>
+<strong>pwd:</strong> print home directory
+</li><li>
+<strong>ls:</strong> list file and directory in the current directory
+</li><li>
+<strong>man command (man ls):</strong> display the user manual of any command that we can run on the terminal. It provides a detailed view of the command
+</li><li>
+<strong>mkdir :</strong> make directory
+<ol type="a"><li>
+mkdir -p dir1/dir2/dir2 : make multiple directory
+</li></ol>
+</li><li>
+<strong>cd [path]:</strong> change directory to the path
+<ol type="a"><li>
+cd .. : go back to the previous directory
+</li></ol>
+</li><li>
+<strong>touch filename:</strong> change a new file in the current directory
+</li><li>
+<strong>rm -r [file/folder name]:</strong> remove a file or folder
+</li><li>
+<strong>cat [file name]:</strong> print out the content of the file
+</li><li>
+<strong>clear:</strong> empty your command
+</li><li>
+<strong>uname -a:</strong> see what is the operation system
+</li><li>
+<strong>cal:</strong> calendar
+</li><li>
+<strong>date:</strong> show you the date
+</li><li>
+<strong>df -h :</strong> disk usage
+</li><li>
+<strong>du -sh [path] :</strong> show file size under the path
+</li><li>
+<strong>top:</strong> system performance
+</li><li>
+<strong>wc -l [file_path]: </strong>show how many lines in the file
+</li><li>
+<strong>export var=2 :</strong> set a variable named var, this could be maintain while opening another terminal
+</li><li>
+<strong>cp -r :</strong> Copy a directory
+</li><li>
+<strong>ln -s src_file des_file:</strong> create a symbolic link for source and destination
+</li></ol>
+<p><a href="#notes/linux-shell/linux-shell/linux-shell-previous.md">Previous version</a></p>
+<nav class="study-links"><a href="#notes/ab-testing/ab-testing/ab-testing.md">← A/B Testing</a><a href="#notes/docker-git/docker-git/docker-git.md">Docker and Git →</a></nav>
+</section>

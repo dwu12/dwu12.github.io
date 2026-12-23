@@ -1,103 +1,167 @@
-# ML Metrics
-
-## Regression Metrics
-
-### 1. MSE (Mean Squared Error)
-
-- Measures the variance of the residuals
-- Shrinks smaller errors and expands bigger errors
-- More sensitive to outliers
-- Use MSE when you want to penalize larger errors more heavily than smaller errors
-- MSE is differentiable, making it suitable for optimization using gradient-based methods
-
-### 2. MAE (Mean Absolute Error)
-
-- Measures the average residual of the dataset
-- Use MAE when you want to treat all errors equally regardless of their magnitude
-- Less sensitive to outliers compared to MSE
-- Easier to interpret since it represents the average absolute deviation
-
-### 3. RMSE (Root Mean Squared Error)
-
-- The standard deviation of the residuals
-- Use RMSE when you want to evaluate the performance in the original scale of the problem
-- Provides a measure of the average magnitude of the errors in the original unit of the target variable
-
-### 4. R Square
-
-- Formula: $R^2 = 1 - \frac{SSR}{SST}$
-- SSR = Sum of Squared Residuals
-- SST = Total Sum of Squares
-- Measures how much variance of the dependent variable is explained by the independent variables
-- R² = 0.6 means 60% of the variance could be explained by the model
-- R Square **could be negative** when SSR > SST (model is worse than predicting the average)
-
-### 5. Adjusted R Square
-
-- Formula: $\bar{R}^2 = 1 - \frac{(1 - R^2)(n - 1)}{n - k - 1}$
-- K is the number of parameters
-- Always less than or equal to R square
-- Solves the problem of R² always increasing with additional variables
-
-## Classification Metrics
-
-### Confusion Matrix
-
-|               | Pred Positive | Pred Negative |
-|---------------|---------------|---------------|
-| **Real Positive** | TP           | FN            |
-| **Real Negative** | FP           | TN            |
-
-- **TP** — True Positive
-- **FP** (Type 1 Error) — False Positive
-- **TN** — True Negative
-- **FN** (Type 2 Error) — False Negative
-
-### Accuracy
-
-- How accurate is your model: ratio of correct predictions to the total number of predictions
-- Formula: $(TP + TN) / (TP + TN + FP + FN)$
-
-### Precision
-
-- The proportion of positive predictions that are actually correct
-- How precise can your model predict all the positive in the dataset (model perspective)
-- Formula: $TP / (TP + FP)$
-
-### Recall / Sensitivity / TPR
-
-- The proportion of correct sets that are identified as positive
-- How good can the model recall all the positive in the dataset (dataset perspective)
-- Formula: $TP / (TP + FN)$
-
-### F1 Score
-
-- Formula: $2 \times Precision \times Recall / (Precision + Recall)$
-
-### Specificity / TNR
-
-- How good can the model recall all the negative in the dataset
-- Formula: $TN / (TN + FP)$
-
-### Balanced Accuracy
-
-- Formula: $(Sensitivity + Specificity) / 2$
-
-### ROC-AUC
-
-- **ROC** (Receiver Operating Characteristic): A plot of TPR vs FPR — tells you which threshold is better
-- **AUC** (Area Under the Curve): Tells you which model is better
-- **TPR**: $TP / (TP + FN)$
-- **FPR**: $FP / (FP + TN)$
-
-**Note:** When we increase the threshold:
-- TP and FP decrease because less data is classified as positive
-- TN and FN increase since more data is classified as negative
-
-## Conclusion
-
-1. MSE and RMSE penalize larger prediction errors than MAE. RMSE is more widely used because it has the same units as the dependent variable.
-2. MAE is easier to interpret because it directly takes the average of offsets, while RMSE penalizes higher differences more.
-3. MSE is a differentiable function, making it easy to perform mathematical operations. Therefore, RMSE is often used as the default metric for loss functions.
-4. R Squared & Adjusted R Squared are used for explaining how well the independent variables explain the variability in the dependent variable.
-5. Adjusted R squared takes into account the number of predictor variables and decreases if the increase in R square by the additional variable isn't significant enough.
+<section class="study-note">
+<h1><strong>ML Metrics </strong></h1>
+<h2>Regression Metric</h2>
+<ol><li>
+<strong>MSE</strong><img loading="lazy" decoding="async" class="inline-figure" src="/images/learning/580.png" width="100" height="46" alt="Regression Metric · Figure 580">
+<ol type="a"><li>
+It measures the variance of the of the residuals
+</li><li>
+Think about what happens when the error are bigger or smaller
+<ol type="i"><li>
+It will shrink the error that are smaller
+</li><li>
+It will expand the error that are bigger
+</li></ol>
+</li><li>
+More sensitive to outliers
+</li><li>
+Use MSE when you want to penalize larger errors more heavily than smaller errors. It amplifies the effect of outliers due to the squared term, making it more sensitive to large errors.
+</li><li>
+MSE is differentiable, making it suitable for optimization using gradient-based methods.
+</li></ol>
+</li><li>
+<strong>MAE</strong><img loading="lazy" decoding="async" class="inline-figure" src="/images/learning/483.png" width="93" height="47" alt="Regression Metric · Figure 483">
+<ol type="a"><li>
+It measures the average residual of the dataset
+</li><li>
+Use MAE when you want to treat all errors equally regardless of their magnitude. It is less sensitive to outliers compared to MSE since it uses the absolute difference instead of squaring the errors.
+</li><li>
+MAE is also commonly used in regression problems and can be easier to interpret than MSE since it represents the average absolute deviation.
+</li></ol>
+</li></ol>
+<img loading="lazy" decoding="async" class="note-figure" src="/images/learning/539.png" width="800" height="394" alt="Regression Metric · Figure 539">
+<ol><li>
+<strong>RMSE</strong>
+<ol type="a"><li>
+It means the standard deviation of the residuals
+</li><li>
+Use RMSE when you want to evaluate the performance in the original scale of the problem. RMSE is the square root of MSE and shares similar characteristics to MSE.
+</li><li>
+It provides a measure of the average magnitude of the errors in the original unit of the target variable. RMSE is often used as an evaluation metric to compare models and to communicate the overall prediction error in a more interpretable way.
+</li></ol>
+</li><li>
+<strong>R Square:</strong>
+<ol type="a"><li>
+1 - SSR / SST
+</li></ol>
+</li></ol>
+<img loading="lazy" decoding="async" class="inline-figure" src="/images/learning/515.png" width="81" height="47" alt="Regression Metric · Figure 515">
+<ol type="a"><li>
+SSR:
+</li></ol>
+<img loading="lazy" decoding="async" class="inline-figure" src="/images/learning/482.png" width="81" height="47" alt="Regression Metric · Figure 482">
+<ol type="a"><li>
+SST:
+<ol type="a"><li>
+<strong>Means:</strong> How many variance of the dependent variable that are now explained by the independent variables. Think about SST as the model that you simply predict the average. SSR is the model that should get better than just predict the average. Therefore, SSR / SST measures the performance of your model compared to the average.
+</li><li>
+Think of SSR as the amount of error / variance cannot be explained. SST as the total amount of the error / variance cannot be explained. So SSR / SST is the percentage of variance that cannot be explained. And 1 - SSR / SST is the percentage of variance that can be explained
+</li><li>
+R Square = 0.6 means 60% of the variance could be explained by the model
+</li><li>
+R Square <strong>could be negative</strong> when SSR &gt; SST that is your model is worse than the average
+</li></ol>
+</li><li>
+<strong>Adjusted R Square</strong>
+</li></ol>
+<img loading="lazy" decoding="async" class="note-figure" src="/images/learning/478.png" width="800" height="244" alt="Regression Metric · Figure 478">
+<ol type="a"><li>
+K is the number of parameters, it will always less than or equal to R square
+</li></ol>
+<p><strong>Conclusion:</strong></p>
+<ol><li>
+MSE and RMSE penalize larger prediction errors than MAE. However, RMSE is more widely used than MSE to evaluate the performance of the regression model with other random models as it has the same units as the dependent variable (Y-axis).
+</li><li>
+It is easy to interpret MAE because it directly takes the average of offsets whereas RMSE penalizes the higher difference more than MAE (RMSE will usually higher than MAE only when the all the difference are equal or 0)
+</li><li>
+MSE is a differentiable function that makes it easy to perform mathematical operations in comparison to a non-differentiable function like MAE. Therefore, in many models, RMSE is used as a default metric for calculating Loss Function despite being harder to interpret than MAE.
+</li><li>
+R Squared &amp; Adjusted R Squared are used for explaining how well the independent variables in the linear regression model explains the variability in the dependent variable. R Squared value always increases with the addition of the independent variables which might lead to the addition of the redundant variables in our model. However, the adjusted R-squared solves this problem.
+</li><li>
+Adjusted R squared takes into account the number of predictor variables, and it is used to determine the number of independent variables in our model. The value of Adjusted R squared decreases if the increase in the R square by the additional variable isn’t significant enough.
+</li></ol>
+<h2>Classification Metric</h2>
+<div class="table-scroll"><table><tr><td colspan="1" rowspan="1"></td><td colspan="1" rowspan="1"><p><strong>Pred Positive </strong></p></td><td colspan="1" rowspan="1"><p><strong>Pred Negative</strong></p></td></tr><tr><td colspan="1" rowspan="1"><p><strong>Real Positive</strong></p></td><td colspan="1" rowspan="1"><p>TP</p></td><td colspan="1" rowspan="1"><p>FN</p></td></tr><tr><td colspan="1" rowspan="1"><p><strong>Real Negative</strong></p></td><td colspan="1" rowspan="1"><p>FP</p></td><td colspan="1" rowspan="1"><p>TN</p></td></tr></table></div>
+<ol><li>
+<strong>Confusion Matrix</strong>
+<ol type="a"><li>
+TP
+</li><li>
+FP (Type 1 Error, reject null hypothesis when it is true)
+</li><li>
+TN
+</li><li>
+FN (Type 2 Error, failed to reject null hypothesis when it is not true)
+</li></ol>
+</li><li>
+<strong>Accuracy:</strong>
+<ol type="a"><li>
+<strong>How accurate is your model:</strong> ratio of correct predictions to the total number of predictions
+</li><li>
+(TP + TN) / (TP + TN + FP + FN)
+</li></ol>
+</li><li>
+<strong>Precision</strong>:
+<ol type="a"><li>
+The proportion of positive predictions that they are actually correct
+</li><li>
+<strong>How precise can you model predict all the positive in the dataset (model perspective) </strong>
+</li><li>
+TP / (TP + FP)
+</li></ol>
+</li><li>
+<strong>Recall / Sensitivity / True Positive Rate (TPR)</strong>:
+<ol type="a"><li>
+The proportion of correct sets that are identified as positive
+</li><li>
+<strong>How good can the model recall all the positive in the dataset (dataset perspective)</strong>
+</li><li>
+TP / (TP + FN)
+</li></ol>
+</li><li>
+<strong>F-1</strong>:
+<ol type="a"><li>
+2 * Precision * Recall / (Precision + Recall)
+</li></ol>
+</li><li>
+<strong>Specificity / True Negative Rate(TNR)</strong>:
+<ol type="a"><li>
+TN / (TN + FP)
+</li><li>
+<strong>How good can the model recall all the negative in the dataset (dataset perspective)</strong>
+</li></ol>
+</li><li>
+<strong>Balanced Accuracy</strong>:
+<ol type="a"><li>
+(Sensitivity + Specificity) / 2
+</li></ol>
+</li><li>
+<strong>Roc-AUC (</strong>:
+<ol type="a"><li>
+A plot of true positive rate and false positive rate, try to understand how good the model when the threshold changes
+</li><li>
+ROC (Receiver operating characteristic) tells you which threshold is better
+</li><li>
+AUC (Area under the curve) tells you which model is better
+</li><li>
+TPR: TP / TP + FN
+</li><li>
+FPR: FP / FP + TN
+</li></ol>
+</li><li>
+Question: what will happen when we increase the threshold?
+<ol type="a"><li>
+When we increase the threshold, the TP and FP will decrease because there are less data are classified as positive
+</li><li>
+The TN and FN will increase since there are more data are classified as negative
+</li><li>
+Recall = TP / TP + FN will decrease
+</li><li>
+Precision = TP / TP + FP will depends
+</li><li>
+FPR  = FP / FP + TN will depends
+</li></ol>
+</li></ol>
+<p><a href="#notes/machine-learning/ml_metrics/ml_metrics-previous.md">Previous version</a></p>
+<nav class="study-links"><a href="#notes/machine-learning/genetic_algorithm/genetic_algorithm.md">← Genetic Algorithm</a><a href="#notes/machine-learning/ml_questions/ml_questions.md">ML Questions →</a></nav>
+</section>

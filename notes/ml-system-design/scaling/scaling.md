@@ -1,50 +1,16 @@
-# Scaling
-
-> Original Post from: [Chip Huyen](https://huyenchip.com/machine-learning-systems-design/design-a-machine-learning-system.html)
-
-As models are getting bigger and more resource-intensive, companies care a lot more about training at scale. Scalability is an elaborate topic that merits its own book. This section covers some common issues, but scratches only the surface.
-
-## Data That Doesn't Fit in Memory
-
-It's not uncommon to train a model with a dataset that can't be fit into main memory. This is especially common when dealing with medical data such as CT scans or genome sequences. If you run into this situation, you should know how to preprocess (e.g. zero-centering, normalizing, whitening), shuffle, and batch your data when it doesn't fit into memory. When each sample of your data is too large, your model can handle a very small batch size, which can lead to instability for stochastic gradient descent based optimization.
-
-In extreme cases where a single sample can't even fit into memory, you will have to use techniques such as **gradient checkpointing** — a technique that leverages the memory footprint/computation tradeoff to make your system do more computation but require less memory. You can use the open-source package [`gradient-checkpointing`](https://github.com/cybertronai/gradient-checkpointing) developed by Tim Salimans and Yaroslav Bulatov. According to the authors, "*for the feed-forward model, we were able to fit more than 10x larger models onto our GPU, at only a 20% increase in computation time.*"
-
-## Distributed Training
-
-It's almost the norm now for machine learning engineers and researchers to train their models on multiple machines (CPUs, GPUs, TPUs). Modern machine learning frameworks make it easy to do distributed training. The most common parallelization method with multiple workers is **data parallelism**: you split your data on multiple machines, train your model on all of them, and accumulate gradients.
-
-### Gradient Accumulation Challenges
-
-The most challenging problem is how to accurately and effectively accumulate gradients from different machines:
-
-- **Synchronous SGD (SSGD)**: Your model waits for all machines to finish before updating weights. Stragglers will cause the entire model to slow down.
-- **Asynchronous SGD (ASGD)**: Your model updates the weight using gradients from each machine separately. This causes **gradient staleness** because the gradients from one machine has caused the weights to change before the gradients from another machine have come in. How to mitigate gradient staleness is an active area of research.
-
-### Batch Size Scaling
-
-Spreading your model on multiple machines can cause your batch size to be very big. If a machine processes a batch of size 128, then 128 machines process a batch of size 16,384. An intuitive approach is to scale the learning rate on multiple machines to account for more learning at each step, but you can't make the learning rate too big as it will lead to unstable convergence.
-
-### Workload Balancing
-
-With the same model setup, the master worker will use a lot more resources than other workers. The easiest way (but not the most effective) is to use a smaller batch size on the master worker and a larger batch size on other workers.
-
-## Model Parallelism
-
-With **data parallelism**, each worker has its own copy of the model and does all the computation necessary for the model. **Model parallelism** is when different components of your model can be evaluated on different machines. For example, machine 0 handles the computation for the first two layers while machine 1 handles the next two layers. In theory, nothing stops you from using both data parallelism and model parallelism. However, in practice, it can pose a massive engineering challenge.
-
-## Mixed Precision Training
-
-A scaling approach that has gained increasing popularity is to **reduce the precision** during training. Instead of using full 32 bits to represent a floating point number, you can use less bits while maintaining a model's predictive power.
-
-The paper [*Mixed Precision Training*](https://arxiv.org/abs/1710.03740) by Paulius Micikevicius et al. at NVIDIA showed that by alternating between full floating point precision (32 bits) and half floating point precision (16 bits), we can reduce the memory footprint of a model by half, which allows us to double our batch size. Less precision also speeds up computation.
-
-Most modern hardware for deep learning take advantage of mixed and/or reduced precision training:
-- **NVIDIA GPUs** (Volta and Turing architecture): Feature Tensor Cores that support mixed precision training — up to 12x higher peak TFLOPS during training compared to standard FP32 on P100.
-- **Google TPUs**: Support training with Bfloat16 (16-bit Brain Floating Point Format) — dubbed as "*the secret to high performance on Cloud TPUs.*"
-
----
-
-## Reference
-
-- [Chip Huyen — Machine Learning Systems Design](https://huyenchip.com/machine-learning-systems-design/design-a-machine-learning-system.html)
+<section class="study-note">
+<h1>Scaling</h1>
+<p>As models are getting bigger and more resource-intensive, companies care a lot more about training at scale. It's usually not listed as a requirement since expertise in scalability is hard to acquire without regular access to massive compute resources. For machine learning engineering roles, you'll get huge bonus points if you're familiar with common scalability challenges and solutions. Scalability is an elaborate topic that merits its own book. This section covers some common issues, but scratches only the surface.</p>
+<p>It's not uncommon to train a model with a dataset that can't be fit into the main memory. This is especially common when dealing with medical data such as CT scans or genome sequences. If you run into a situation like this, you should know how to preprocess (e.g. zero-centering, normalizing, whitening), shuffle, and batch your data when it doesn't fit into memory. When each sample of your data is too large, your model can handle a very small batch size, which can lead to instability for stochastic gradient descent based optimization.</p>
+<p>In a very rare case, each sample is so large a single sample can't even fit into the memory, you will have to use techniques such as gradient checkpointing, a technique that leverages the memory footprint/computation tradeoff to make your system do more computation but require less memory. You can use an open-source package <a href="https://github.com/cybertronai/gradient-checkpointing"><code>gradient-checkpointing</code></a> developed by Tim Salimans and Yaroslav Bulatov. According to the authors of the package, &quot;<em>for the feed-forward model, we were able to fit more than 10x larger models onto our GPU, at only a 20% increase in computation time.</em>&quot;</p>
+<p>It's almost the norm now for machine learning engineers and researchers to train their models on multiple machines (CPUs, GPUs, TPUs). Modern machine learning frameworks make it easy to do distributed training. The most common parallelization method with multiple workers is data parallelism: you split your data on multiple machines, train your model on all of them, and accumulate gradients. This gives rise to a couple of issues.</p>
+<p>The most challenging problem is how to accurately and effectively accumulate gradients from different machines. As each machine produces its own gradient, if your model waits for all of them to finish a run -- this technique is called Synchronous stochastic gradient descent (SSGD) -- stragglers will cause the entire model to slow down.</p>
+<p>However, if your model updates the weight using gradients from each machine separately -- this is called Asynchronous SGD (ASGD) -- it will cause gradient staleness because the gradients from one machine has caused the weights to change before the gradients from another machine has come in. How to mitigate gradient staleness is an active area of research.</p>
+<p>Second, spreading your model on multiple machines can cause your batch size to be very big. If a machine processes a batch of size 128, then 128 machines process a batch of size 16,384. If training an epoch on a machine takes 100k steps, training on 128 machines takes under 800 steps. An intuitive approach is to scale the learning rate on multiple machines to account for so much more learning at each step, but we also can't make the learning rate too big as it will lead to unstable convergence.</p>
+<p>Last but not least, with the same model setup, the master worker will use a lot more resources than other workers. To make the most use out of all machines, you need to figure out a way to balance out the workload among them. The easiest way, but not the most effective way, is to use a smaller batch size on the master worker and a larger batch size on other workers.</p>
+<p>With data parallelism, each worker has its own copy of the model and does all the computation necessary for the model. Model parallelism is when different components of your model can be evaluated on different machines. For example, machine 0 handles the computation for the first two layers while machine 1 handles the next two layers, or some machines can handle the forward pass while several others handle the backward pass. In theory, nothing stops you from using both data parallelism and model parallelism. However, in practice, it can pose a massive engineering challenge.</p>
+<p>A scaling approach that has gained increasing popularity is to reduce the precision during training. Instead of using a full 32 bits to represent a floating point number, you can use less bits for each number while maintaining a model's predictive power. The paper <a href="https://arxiv.org/abs/1710.03740"><em>Mixed Precision Training</em></a> by Paulius Micikevicius et al. at NVIDIA showed that by alternating between full floating point precision (32 bits) and half floating point precision (16 bits), we can reduce the memory footprint of a model by half, which allows us to double our batch size. Less precision also speeds up computation.</p>
+<p>Most modern hardwares for deep learning take advantage of mixed and/or reduced precision training. Newer NVIDIA GPUs, such as Volta and Turing architecture, feature Tensor Cores, processing units that support mixed precision training. <a href="https://devblogs.nvidia.com/mixed-precision-nlp-speech-openseq2seq/">Compared to standard FP32 on P100, Tensor Cores provide up to 12x higher peak TFLOPS during training, and up to 6x during inferencing</a>. Google TPUs also support training with Bfloat16 (16-bit Brain Floating Point Format), which the company dubbed as &quot;<a href="https://cloud.google.com/blog/products/ai-machine-learning/bfloat16-the-secret-to-high-performance-on-cloud-tpus"><em>the secret to high performance on Cloud TPUs.</em></a>&quot;</p>
+<p><a href="#notes/ml-system-design/scaling/scaling-previous.md">Previous version</a></p>
+<nav class="study-links"><a href="#notes/ml-system-design/modeling_and_training/modeling_and_training.md">← Modeling and Training</a><a href="#notes/ml-system-design/serving/serving.md">Serving →</a></nav>
+</section>

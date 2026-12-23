@@ -3,64 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Notes | Di Wu</title>
-    <base href="/">
+    <meta name="description" content="Learning notes by Di Wu on data science, machine learning, and AI.">
+    <title>Learning Notes | Di Wu</title>
+    <link rel="icon" href="/favicon_io/favicon-32x32.png" sizes="32x32">
     <link rel="stylesheet" href="/css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 </head>
-<body>
-    <div class="noise-overlay"></div>
-
-    <div class="app-container">
-        <aside class="sidebar" id="sidebar">
-            <div class="sidebar-header">
-                <a href="/index.html" class="back-home">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-                    <span>Home</span>
-                </a>
-                <button class="sidebar-toggle" id="sidebarToggle">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                </button>
-            </div>
-
-            <nav class="sidebar-nav" id="sidebarNav">
-                <!-- Dynamically populated by JS -->
+<body class="notes-page">
+    <header class="site-header notes-header">
+        <div class="site-header-inner">
+            <button class="sidebar-toggle" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle topics">☰ <span>Topics</span></button>
+            <a href="/index.html" class="wordmark">Di Wu<span>.</span></a>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a href="/index.html">Home</a>
+                <a href="/notes/notes.html" aria-current="page">Notes</a>
             </nav>
+        </div>
+    </header>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar" aria-label="All topics">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <a href="/notes/notes.html">Learning notes</a>
+                    <button id="sidebarClose" class="sidebar-close" type="button" aria-label="Close topics">×</button>
+                </div>
+                <label for="topicSearch" class="sr-only">Search note titles</label>
+                <div class="search-field">
+                    <span aria-hidden="true">⌕</span>
+                    <input type="search" id="topicSearch" placeholder="Find a note…" autocomplete="off">
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav" aria-label="Topic navigation"></nav>
+            <nav class="sidebar-nav search-results" id="searchResults" aria-label="Search results" hidden></nav>
         </aside>
-
+        <button type="button" class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close topics" hidden></button>
         <main class="main-content" id="mainContent">
-            <div class="content-wrapper">
-                <div class="welcome-state" id="welcomeState">
-                    <div class="welcome-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <div class="content-wrapper" id="contentWrapper">
+                <section class="welcome-state" id="welcomeState">
+                    <h1>Ace the Full Stack<br>Data &amp; AI Scientist</h1>
+                    <p class="library-summary">A collection of technical notes, illustrated concepts, and code examples.</p>
+                    <div class="directory-heading">
+                        <h2>Browse topics</h2>
+                        <p id="libraryCount"></p>
                     </div>
-                    <h2>Select a note to begin</h2>
-                    <p>Choose a topic from the sidebar to start reading</p>
-                </div>
+                    <div class="topic-grid" id="topicGrid"></div>
+                </section>
 
-                <article class="markdown-body" id="markdownBody" style="display: none;">
-                    <!-- Markdown content rendered here -->
-                </article>
+                <section class="reader" id="reader" hidden>
+                    <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+                    <article class="markdown-body" id="markdownBody"></article>
+                </section>
 
-                <!-- Floating TOC -->
-                <button class="toc-toggle" id="tocToggle" title="Table of Contents">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                </button>
-                <div class="toc-panel" id="tocPanel">
+                <button class="toc-toggle" id="tocToggle" type="button" aria-controls="tocPanel" aria-expanded="false" hidden>On this page <span aria-hidden="true">☰</span></button>
+                <aside class="toc-panel" id="tocPanel" aria-label="Table of contents" hidden>
                     <div class="toc-header">
-                        <span>Table of Contents</span>
-                        <button class="toc-close" id="tocClose">&times;</button>
+                        <span>On this page</span>
+                        <button class="toc-close" id="tocClose" type="button" aria-label="Close table of contents">×</button>
                     </div>
-                    <nav class="toc-nav" id="tocNav">
-                        <!-- Dynamically populated -->
-                    </nav>
-                </div>
+                    <nav class="toc-nav" id="tocNav"></nav>
+                </aside>
 
-                <div class="loading-state" id="loadingState" style="display: none;">
-                    <div class="spinner"></div>
-                    <p>Loading...</p>
+                <div class="loading-state" id="loadingState" role="status" hidden>
+                    <div class="spinner" aria-hidden="true"></div>
+                    <p>Loading notes…</p>
+                </div>
+                <div class="error-state" id="errorState" role="status" hidden>
+                    <h2>This note could not be loaded.</h2>
+                    <p>Try refreshing the page or return to the <a href="/notes/notes.html">topic index</a>.</p>
                 </div>
             </div>
         </main>
@@ -73,6 +84,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
     <script src="/js/app.js"></script>
 </body>
 </html>

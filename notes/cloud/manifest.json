@@ -1,1 +1,20 @@
-{"topic": "Cloud", "items": [{"name": "Cloud", "folder": "cloud", "children": []}]}
+{
+  "topic": "Cloud",
+  "items": [
+    {
+      "name": "Cloud",
+      "folder": "cloud",
+      "children": []
+    },
+    {
+      "name": "AWS - Associate Solution Architect",
+      "folder": "solutions-architect",
+      "children": []
+    },
+    {
+      "name": "AWS - Generative AI",
+      "folder": "generative-ai",
+      "children": []
+    }
+  ]
+}

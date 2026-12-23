@@ -1,21 +1,106 @@
 {
   "topic": "AI Agent",
   "items": [
-    {"name": "AI Agent General Concept", "folder": "general_concept", "children": []},
-    {"name": "AI Agent Paper", "folder": "ai_agent_paper", "children": [
-      {"name": "CoT", "folder": "cot", "children": []},
-      {"name": "Agent AI", "folder": "agent_ai", "children": []},
-      {"name": "ChatDev", "folder": "chatdev", "children": []},
-      {"name": "ReWoo", "folder": "rewoo", "children": []},
-      {"name": "HuggingGPT", "folder": "hugginggpt", "children": []},
-      {"name": "t-bench", "folder": "t_bench", "children": []},
-      {"name": "PlanBench", "folder": "planbench", "children": []},
-      {"name": "AgentSquare", "folder": "agent_square", "children": []}
-    ]},
-    {"name": "Computer Use", "folder": "computer_use", "children": []},
-    {"name": "MCP", "folder": "mcp", "children": []},
-    {"name": "A2A", "folder": "a2a", "children": []},
-    {"name": "Voice Agent", "folder": "voice_agent", "children": []},
-    {"name": "LLM & Agent Memory", "folder": "llm_agent_memory", "children": []}
+    {
+      "name": "AI Agent General Concept",
+      "folder": "general_concept",
+      "children": []
+    },
+    {
+      "name": "AI Agent Papers",
+      "folder": "ai_agent_paper",
+      "children": [
+        {
+          "name": "Chain-of-Thought Prompting Elicits Reasoning in LLM (2022)",
+          "folder": "cot",
+          "children": []
+        },
+        {
+          "name": "Agent AI - Stanford Survey (2023)",
+          "folder": "agent_ai",
+          "children": []
+        },
+        {
+          "name": "ChatDev (2023)",
+          "folder": "chatdev",
+          "children": []
+        },
+        {
+          "name": "ReWOO (2023)",
+          "folder": "rewoo",
+          "children": []
+        },
+        {
+          "name": "HuggingGPT (2023)",
+          "folder": "hugginggpt",
+          "children": []
+        },
+        {
+          "name": "τ -bench (2024)",
+          "folder": "t_bench",
+          "children": []
+        },
+        {
+          "name": "Understanding the planning of LLM agents: A survey (2024)",
+          "folder": "planning",
+          "children": []
+        },
+        {
+          "name": "PlanBench (2024)",
+          "folder": "planbench",
+          "children": []
+        },
+        {
+          "name": "AgentSquare (2024)",
+          "folder": "agent_square",
+          "children": []
+        }
+      ]
+    },
+    {
+      "name": "AI Agent with LangChain and LangGraph",
+      "folder": "langchain",
+      "children": []
+    },
+    {
+      "name": "AI Agent with CrewAI",
+      "folder": "crewai",
+      "children": []
+    },
+    {
+      "name": "Agentic Design Examples",
+      "folder": "design-examples",
+      "children": []
+    },
+    {
+      "name": "Agentic Design Best Practice",
+      "folder": "best-practice",
+      "children": []
+    },
+    {
+      "name": "Computer Use",
+      "folder": "computer_use",
+      "children": []
+    },
+    {
+      "name": "MCP",
+      "folder": "mcp",
+      "children": []
+    },
+    {
+      "name": "A2A",
+      "folder": "a2a",
+      "children": []
+    },
+    {
+      "name": "Voice Agent",
+      "folder": "voice_agent",
+      "children": []
+    },
+    {
+      "name": "LLM & Agent Memory",
+      "folder": "llm_agent_memory",
+      "children": []
+    }
   ]
 }
